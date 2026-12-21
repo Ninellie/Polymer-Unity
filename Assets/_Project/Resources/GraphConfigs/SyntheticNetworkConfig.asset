@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c7424d11fd6492f89c66be0182e7370, type: 3}
+  m_Name: SyntheticNetworkConfig
+  m_EditorClassIdentifier: 
+  deviceCount: 15000
+  seed: 1
+  coreRouterCount: 1
+  devicesPerAccessSwitch: 30
+  accessPerDistribution: 24
+  accessPortOptions: 1800000030000000
+  backupLinkChance: 0.2
+  localSwitchChance: 0.02
+  localSwitchPorts: 8
+  core:
+    name: Core
+    color: {r: 1, g: 0, b: 0, a: 1}
+  distribution:
+    name: Distribution
+    color: {r: 1, g: 0.6, b: 0, a: 1}
+  access:
+    name: Access
+    color: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  localSwitch:
+    name: Local switch
+    color: {r: 0, g: 0, b: 1, a: 1}
+  endpoint:
+    name: Endpoint
+    color: {r: 1, g: 0, b: 1, a: 1}

@@ -16,6 +16,7 @@ namespace Polymer.UI.GraphPage
         [SerializeField] private RectTransform container;
         [SerializeField] private float baseRadius = 15f;
         [SerializeField] private float creationGap = 0.1f;
+        [SerializeField] private int batchSize = 10;
 
         [Inject] private ApplicationData _appData;
         [Inject] private ForceDirectedLayout _layout;
@@ -53,22 +54,38 @@ namespace Polymer.UI.GraphPage
             }
 
             var uniqueConnections = new HashSet<(int minId, int maxId)>();
+            var itemsPerGap = Mathf.Max(1, batchSize);
 
-            foreach (var device in _appData.Devices)
+            for (var i = 0; i < _appData.Devices.Count; i++)
             {
-                yield return new WaitForSeconds(creationGap);
+                if (i % itemsPerGap == 0)
+                {
+                    yield return new WaitForSeconds(creationGap);
+                }
+
+                var device = _appData.Devices[i];
                 var node = new Node();
                 node.Position += Random.insideUnitCircle.normalized * Random.Range(100, 500);
                 node.Id = device.Id;
                 node.BaseRadius = baseRadius;
                 ApplyRoleColor(node, device);
                 _nodes.Add(node);
-                _layout.Start();
+
+                var isBatchEnd = (i + 1) % itemsPerGap == 0 || i == _appData.Devices.Count - 1;
+                if (isBatchEnd)
+                {
+                    _layout.Start();
+                }
             }
             
-            foreach (var connection in _appData.Cables)
-            { 
-                yield return new WaitForSeconds(creationGap);
+            for (var i = 0; i < _appData.Cables.Count; i++)
+            {
+                if (i % itemsPerGap == 0)
+                {
+                    yield return new WaitForSeconds(creationGap);
+                }
+
+                var connection = _appData.Cables[i];
                 var a = _nodes.First(node => node.Id == connection.FromDeviceId);
                 var b = _nodes.First(node => node.Id == connection.ToDeviceId);
                 
@@ -77,14 +94,16 @@ namespace Polymer.UI.GraphPage
 
                 var minId = Mathf.Min(a.Id, b.Id);
                 var maxId = Mathf.Max(a.Id, b.Id);
-                if (!uniqueConnections.Add((minId, maxId)))
+                if (uniqueConnections.Add((minId, maxId)))
                 {
-                    continue;
+                    _connections.Add((a, b));
                 }
 
-                _connections.Add((a, b));
-                
-                _layout.Start();
+                var isBatchEnd = (i + 1) % itemsPerGap == 0 || i == _appData.Cables.Count - 1;
+                if (isBatchEnd)
+                {
+                    _layout.Start();
+                }
             }
         }
 

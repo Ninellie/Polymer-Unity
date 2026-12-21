@@ -137,6 +137,7 @@ MonoBehaviour:
   container: {fileID: 6771356685698472314}
   baseRadius: 15
   creationGap: 0.01
+  batchSize: 10
 --- !u!114 &2329843997727704188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,6 +154,7 @@ MonoBehaviour:
   graphScaler: {fileID: 3839895472601377639}
   hoverHighlighter: {fileID: 3511092025051009315}
   deviceDetails: {fileID: 6844634215819095860}
+  connectionDetails: {fileID: 0}
 --- !u!222 &4733686572712153979
 CanvasRenderer:
   m_ObjectHideFlags: 0

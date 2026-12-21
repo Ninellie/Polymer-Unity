@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace FDLayout
 {
+    using System.Collections.Generic;
+    using UnityEngine;
+
     public class ForceDirectedLayout
     {
         public List<Node> Nodes { get; set; }

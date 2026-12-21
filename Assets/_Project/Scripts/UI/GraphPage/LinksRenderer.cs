@@ -41,6 +41,7 @@ namespace Polymer.UI.GraphPage
         private void Start()
         {
             _mesh = new Mesh { name = "LinksMesh" };
+            _mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; 
             _mesh.MarkDynamic();
             GetComponent<MeshFilter>().mesh = _mesh;
             GetComponent<MeshRenderer>().material = linkMaterial;

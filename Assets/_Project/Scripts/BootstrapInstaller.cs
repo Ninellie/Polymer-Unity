@@ -4,6 +4,7 @@ using FDLayout;
 using Polymer.Core.Input;
 using Polymer.Services.JsonLoader;
 using Polymer.Services.NetBoxLoader;
+using Polymer.Services.SyntheticLoader;
 using Polymer.UI;
 using Polymer.UI.GraphPage;
 using Polymer.UI.Routing;
@@ -17,8 +18,9 @@ namespace Polymer
     {
         [SerializeField] private PageRoutingSettings pageRoutingSettings;
         [SerializeField] private Transform pageRoot;
-        [SerializeField] private bool useJsonFile;
+        [SerializeField] private GraphLoadMode graphLoadMode;
         [SerializeField] private TextAsset jsonFile;
+        [SerializeField] private SyntheticNetworkConfig syntheticNetworkConfig;
         
         [SerializeField] private NodesRenderer nodesRendererPrefab;
         [SerializeField] private LinksRenderer linksRendererPrefab;
@@ -29,14 +31,19 @@ namespace Polymer
             
             builder.Register<ApplicationData>(Lifetime.Singleton);
             
-            if (useJsonFile)
+            switch (graphLoadMode)
             {
-                builder.RegisterInstance(jsonFile);
-                builder.RegisterEntryPoint<JsonDataLoader>();
-            }
-            else
-            {
-                builder.RegisterEntryPoint<NetBoxDataLoader>();
+                case GraphLoadMode.JsonFile:
+                    builder.RegisterInstance(jsonFile);
+                    builder.RegisterEntryPoint<JsonDataLoader>();
+                    break;
+                case GraphLoadMode.Synthetic:
+                    builder.RegisterInstance(syntheticNetworkConfig);
+                    builder.RegisterEntryPoint<SyntheticDataLoader>();
+                    break;
+                default:
+                    builder.RegisterEntryPoint<NetBoxDataLoader>();
+                    break;
             }
             
             // Graph page
@@ -80,5 +87,12 @@ namespace Polymer
             
             return routeBuilder;
         }
+    }
+
+    public enum GraphLoadMode
+    {
+        NetBox,
+        JsonFile,
+        Synthetic
     }
 }
